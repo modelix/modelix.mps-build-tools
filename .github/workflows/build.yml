@@ -20,7 +20,11 @@ jobs:
         uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6
         with:
           distribution: 'temurin'
-          java-version: ${{ matrix.javaversion }}
+          java-version: |
+            8
+            11
+            17
+            ${{ matrix.javaversion }}
       - name: Set up Gradle
         uses: gradle/gradle-build-action@ac2d340dc04d9e1113182899e983b5400c17cda1 # v3
       - name: Assemble
